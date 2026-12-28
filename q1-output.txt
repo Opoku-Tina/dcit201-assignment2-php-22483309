@@ -1,0 +1,31 @@
+=== Valid scores ===
+bool(true)
+bool(true)
+bool(true)
+
+=== Rejected scores ===
+Score above 100: bool(false)
+Duplicate: bool(false)
+Bad course code: bool(false)
+Bad format (no space): bool(false)
+
+=== Average and count ===
+Count: 3
+Average: 71.67
+
+=== Grades ===
+DCIT 201: A
+DCIT 203: B
+DCIT 205: D+
+DCIT 299: N/A
+
+=== Empty name rejected ===
+Caught: Name cannot be empty
+
+=== Private scores cannot be accessed ===
+
+=== Readonly studentId cannot be changed ===
+Caught: Cannot modify readonly property StudentRecord::$studentId
+
+=== Invalid ID in constructor ===
+Caught: Student ID must be exactly 8 digits

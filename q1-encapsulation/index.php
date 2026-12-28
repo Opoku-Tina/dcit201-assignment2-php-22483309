@@ -1,140 +1,63 @@
 <?php
 declare(strict_types=1);
-/*
- * Name: Ernestina Opoku
- * Student ID: 22483309
- * Question 1: Encapsulation (Student Academic Record)
- */
 
-class StudentRecord
-{
-    private array $scores = [];
+// Name: Ernestina Opoku
+// Student ID: 22483309
+// Question 1: Encapsulation Test
 
-    public function __construct(
-        public readonly string $studentId,
-        private string $name
-    ) {
-        if (preg_match('/^\d{8}$/', $studentId) !== 1) {
-            throw new InvalidArgumentException(
-                "Student ID must be exactly 8 digits, got: '$studentId'"
-            );
-        }
-        $this->setName($name);
-    }
+require_once 'StudentRecord.php';
 
-    public function setName(string $name): void
-    {
-        $name = trim($name);
-        if ($name === '') {
-            throw new InvalidArgumentException('Name cannot be empty.');
-        }
-        $this->name = $name;
-    }
+$record = new StudentRecord("22483309", "Ernestina Opoku");
 
-    public function getName(): string
-    {
-        return $this->name;
-    }
+echo "=== Valid scores ===\n";
+var_dump($record->addScore("DCIT 201", 85));
+var_dump($record->addScore("DCIT 203", 72));
+var_dump($record->addScore("DCIT 205", 58));
 
-    public function addScore(string $courseCode, float $score): bool
-    {
-        if (preg_match('/^[A-Z]{4} \d{3}$/', $courseCode) !== 1) {
-            return false;
-        }
-        if ($score < 0 || $score > 100) {
-            return false;
-        }
-        if (array_key_exists($courseCode, $this->scores)) {
-            return false;
-        }
-        $this->scores[$courseCode] = $score;
-        return true;
-    }
+echo "\n=== Rejected scores ===\n";
+echo "Score above 100: ";
+var_dump($record->addScore("DCIT 207", 105));
+echo "Duplicate: ";
+var_dump($record->addScore("DCIT 201", 90));
+echo "Bad course code: ";
+var_dump($record->addScore("dcit 201", 70));
+echo "Bad format (no space): ";
+var_dump($record->addScore("DCIT201", 70));
 
-    public function getScore(string $courseCode): ?float
-    {
-        return $this->scores[$courseCode] ?? null;
-    }
+echo "\n=== Average and count ===\n";
+echo "Count: " . $record->getCourseCount() . "\n";
+echo "Average: " . number_format($record->getAverage(), 2) . "\n";
 
-    public function getCourseCount(): int
-    {
-        return count($this->scores);
-    }
+echo "\n=== Grades ===\n";
+echo "DCIT 201: " . $record->getGrade("DCIT 201") . "\n";
+echo "DCIT 203: " . $record->getGrade("DCIT 203") . "\n";
+echo "DCIT 205: " . $record->getGrade("DCIT 205") . "\n";
+echo "DCIT 299: " . $record->getGrade("DCIT 299") . "\n";
 
-    public function getAverage(): float
-    {
-        if ($this->scores === []) {
-            return 0.0;
-        }
-        return round(array_sum($this->scores) / count($this->scores), 2);
-    }
-
-    public function getGrade(string $courseCode): string
-    {
-        if (!array_key_exists($courseCode, $this->scores)) {
-            return 'N/A';
-        }
-        $score = $this->scores[$courseCode];
-
-        return match (true) {
-            $score >= 80 => 'A',
-            $score >= 75 => 'B+',
-            $score >= 70 => 'B',
-            $score >= 65 => 'C+',
-            $score >= 60 => 'C',
-            $score >= 55 => 'D+',
-            $score >= 50 => 'D',
-            $score >= 45 => 'E',
-            default      => 'F',
-        };
-    }
-}
-
-// ------------------------- TEST PROGRAM -------------------------
-echo "=== Q1: Encapsulation ===\n";
-
-$record = new StudentRecord('12345678', '  Ama Mensah  ');
-echo "Name after trim: '{$record->getName()}'\n";
-echo "Student ID: {$record->studentId}\n\n";
-
-var_dump($record->addScore('DCIT 201', 85));
-var_dump($record->addScore('DCIT 202', 72));
-var_dump($record->addScore('DCIT 203', 49));
-
-var_dump($record->addScore('DCIT 204', 105));
-var_dump($record->addScore('DCIT 201', 60));
-var_dump($record->addScore('dcit 201', 60));
-var_dump($record->addScore('DCIT201', 60));
-
-echo "Course count: {$record->getCourseCount()}\n";
-echo "Average: {$record->getAverage()}\n";
-echo "Grade DCIT 201: {$record->getGrade('DCIT 201')}\n";
-echo "Grade DCIT 203: {$record->getGrade('DCIT 203')}\n";
-echo "Grade DCIT 999 (not added): {$record->getGrade('DCIT 999')}\n\n";
-
+echo "\n=== Empty name rejected ===\n";
 try {
-    $record->setName('   ');
+    $record->setName("   ");
 } catch (InvalidArgumentException $e) {
-    echo 'Empty name rejected: ' . $e->getMessage() . "\n";
+    echo "Caught: " . $e->getMessage() . "\n";
 }
 
+echo "\n=== Private scores cannot be accessed ===\n";
 try {
-    new StudentRecord('1234', 'Kofi');
+    $x = $record->scores;
+} catch (Error $e) {
+    echo "Caught: " . $e->getMessage() . "\n";
+}
+
+echo "\n=== Readonly studentId cannot be changed ===\n";
+try {
+    $record->studentId = "11111111";
+} catch (Error $e) {
+    echo "Caught: " . $e->getMessage() . "\n";
+}
+
+echo "\n=== Invalid ID in constructor ===\n";
+try {
+    new StudentRecord("12345", "Bad ID");
 } catch (InvalidArgumentException $e) {
-    echo 'Bad ID rejected: ' . $e->getMessage() . "\n";
+    echo "Caught: " . $e->getMessage() . "\n";
 }
-
-try {
-    echo $record->scores;
-} catch (Error $e) {
-    echo 'Private scores blocked: ' . $e->getMessage() . "\n";
-}
-
-try {
-    $record->studentId = '87654321';
-} catch (Error $e) {
-    echo 'Readonly studentId blocked: ' . $e->getMessage() . "\n";
-}
-
-$empty = new StudentRecord('00000001', 'Empty Student');
-echo "Empty record average: {$empty->getAverage()}\n";
