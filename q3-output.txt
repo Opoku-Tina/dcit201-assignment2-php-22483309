@@ -1,0 +1,10 @@
+=== Checkout for GHS 200 ===
+Amount: GHS 200.00 | Method: MTN Mobile Money | Fee: GHS 2.00 | Total: GHS 202.00
+Amount: GHS 200.00 | Method: Card ending 1234 | Fee: GHS 5.00 | Total: GHS 205.00
+Amount: GHS 200.00 | Method: Cash | Fee: GHS 0.00 | Total: GHS 200.00
+Amount: GHS 200.00 | Method: Bank Transfer (GCB Bank) | Fee: GHS 3.50 | Total: GHS 203.50
+
+Total of all fees: GHS 10.50
+
+=== Invalid phone number ===
+Caught: Phone number must be 10 digits starting with 0
