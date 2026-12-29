@@ -44,6 +44,7 @@ try {
 echo "\n=== Private scores cannot be accessed ===\n";
 try {
     $x = $record->scores;
+    echo "Not accessible: value is " . var_export($x, true) . "\n";
 } catch (Error $e) {
     echo "Caught: " . $e->getMessage() . "\n";
 }
