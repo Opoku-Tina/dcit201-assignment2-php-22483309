@@ -1,212 +1,170 @@
-# DCIT 201 Assignment 2 — OOP in PHP
+# DCIT 201 Assignment 2 — Object-Oriented Programming in PHP
 
-- **Full name:** Ernestina Opoku
-- **Student ID:** 22483309
-- **Repository:** https://github.com/Opoku-Tina/dcit201-assignment2-php-22483309
+**Name:** Ernestina Opoku  
+**Student ID:** 22483309  
+**Repository:** https://github.com/Opoku-Tina/dcit201-assignment2-php-22483309
 
-## How to run
+## How to run each question
 
-Each question is self-contained. From the repository root:
+Each question is self-contained. Open a terminal in each folder and run:
 
-```bash
-php q1-encapsulation/index.php
-php q2-inheritance/index.php
-php q3-polymorphism/index.php
-php q4-abstraction/index.php
+```cmd
+cd q1-encapsulation && php index.php
+cd q2-inheritance && php index.php
+cd q3-polymorphism && php index.php
+cd q4-abstraction && php index.php
 ```
 
-PHP 8.1+ is required (for enums, readonly properties, constructor
-promotion and `match`).
+---
 
-## Output of each question
+## Question 1: Encapsulation (Student Academic Record)
 
-### Q1 output
-
-```
-=== Q1: Encapsulation ===
-Name after trim: 'Ama Mensah'
-Student ID: 12345678
-
+### Output
+```text
+=== Valid scores ===
 bool(true)
 bool(true)
 bool(true)
+
+=== Rejected scores ===
+Score above 100: bool(false)
+Duplicate: bool(false)
+Bad course code: bool(false)
+Bad format (no space): bool(false)
+
+=== Average and count ===
+Count: 3
+Average: 71.67
+
+=== Grades ===
+DCIT 201: A
+DCIT 203: B
+DCIT 205: D+
+DCIT 299: N/A
+
+=== Empty name rejected ===
+Caught: Name cannot be empty
+
+=== Private scores cannot be accessed ===
+NULL
+
+=== Readonly studentId cannot be changed ===
+Caught: Cannot modify readonly property StudentRecord::$studentId
+
+=== Invalid ID in constructor ===
+Caught: Student ID must be exactly 8 digits
+```
+
+### Explanation
+`private` means the property can only be accessed inside the class it is defined in. `readonly` means the property can be set once (in the constructor) and never modified afterwards. `$studentId` is `public readonly` because outside code needs to read the ID but must never change it. `$scores` is `private` because outside code must not read or change the array directly — all changes must go through `addScore()` so the rules are enforced.
+
+---
+
+## Question 2: Inheritance (Campus Shop Products)
+
+### Class hierarchy
+```text
+Product
+├── FoodItem
+└── ElectronicItem
+    └── SmartPhone
+```
+
+### Output
+```text
+=== Product Summaries ===
+Milk 1L (FD-001) - GHS 15.00 | Expires: 2026-12-20
+Jasmine Rice 5kg (FD-002) - GHS 120.00 | Expires: 2027-06-30
+Blender (EL-001) - GHS 450.00 | Warranty: 12 months
+Tecno Camon 20 (EL-002) - GHS 2500.00 | Warranty: 24 months | Storage: 256 GB
+
+=== Expiry Check (today = 2026-12-26) ===
+bool(true)
 bool(false)
-bool(false)
-bool(false)
-bool(false)
-Course count: 3
-Average: 68.67
-Grade DCIT 201: A
-Grade DCIT 203: E
-Grade DCIT 999 (not added): N/A
 
-Empty name rejected: Name cannot be empty.
-Bad ID rejected: Student ID must be exactly 8 digits, got: '1234'
-Private scores blocked: Cannot access private property StudentRecord::$scores
-Readonly studentId blocked: Cannot modify readonly property StudentRecord::$studentId
-Empty record average: 0
+=== Apply 10% Discount to Phone ===
+Tecno Camon 20 (EL-002) - GHS 2250.00 | Warranty: 24 months | Storage: 256 GB
 
+=== instanceof and get_parent_class ===
+bool(true)
+ElectronicItem
+Product
 ```
 
-### Q2 output
+### Explanation
+`SmartPhone` can use `$this->name` because `name` is declared `protected` in `Product`, and `protected` properties are accessible in all subclasses. `SmartPhone` cannot use `$this->sku` because `sku` is declared `private` in `Product`, and `private` properties are only accessible inside the class where they are declared (`Product`).
 
-```
-=== Q2: Inheritance ===
-Yoghurt 500ml (FD-010) - GHS 15.00 | Expires: 2026-11-01
-Jasmine Rice 5kg (FD-001) - GHS 120.00 | Expires: 2027-06-30
-Samsung 43" TV (EL-002) - GHS 3200.00 | Warranty: 24 months
-Tecno Camon 20 (EL-003) - GHS 2100.00 | Warranty: 12 months | Storage: 256GB
-Expired item expired? true
-Fresh item expired?   false
-
-Phone before discount: GHS 2100
-Phone after 10% discount: GHS 1890
-Tecno Camon 20 (EL-003) - GHS 1890.00 | Warranty: 12 months | Storage: 256GB
-
-SmartPhone instanceof Product? true
-SmartPhone instanceof ElectronicItem? true
-get_parent_class(SmartPhone): ElectronicItem
-get_parent_class(phone object): ElectronicItem
-
-Warning: Undefined property: SmartPhone::$sku in C:\Users\hp\dcit201-assignment2-php-22483309\q2-inheritance\index.php on line 128
-```
-
-### Q3 output
-
-```
-=== Q3: Polymorphism ===
-MTN Mobile Money (3456) | Amount: GHS 200.00 | Fee: GHS 2.00 | Total: GHS 202.00
-Card ****1234 | Amount: GHS 200.00 | Fee: GHS 5.00 | Total: GHS 205.00
-Cash | Amount: GHS 200.00 | Fee: GHS 0.00 | Total: GHS 200.00
-Bank Transfer - GCB Bank | Amount: GHS 200.00 | Fee: GHS 3.50 | Total: GHS 203.50
-Total of all fees: GHS 10.50
-
-Bad phone rejected: Phone number must be 10 digits starting with 0, got: '244123456'
-Short phone rejected: Phone number must be 10 digits starting with 0, got: '024412345'
-
-```
-
-### Q4 output
-
-```
-=== Q4: Abstraction ===
---- CSV ---
-student_id,name,lab_score
-12345678,Ama Mensah,85
-12345679,Kofi Boateng,72
-12345680,Adjoa Asante,49
-3 record(s) | Generated on 2026-11-20
-
---- Markdown ---
-## DCIT 201 Lab Scores
-
-| student_id | name | lab_score |
-| --- | --- | --- |
-| 12345678 | Ama Mensah | 85 |
-| 12345679 | Kofi Boateng | 72 |
-| 12345680 | Adjoa Asante | 49 |
-
-3 record(s) | Generated on 2026-11-20
-
-Saved: C:\Users\hp\dcit201-assignment2-php-22483309\q4-abstraction/output/lab_scores.csv
-Saved: C:\Users\hp\dcit201-assignment2-php-22483309\q4-abstraction/output/lab_scores.md
-
-Abstract class blocked: Cannot instantiate abstract class ReportExporter```
-
-## Q1 — In your README
-
-**Private vs readonly.**
-`private` controls visibility: a private member can only be read or
-written from inside the declaring class. `readonly` controls
-mutability: a readonly property can be assigned exactly once (during
-construction) and can never be reassigned afterwards, but its
-visibility is separate.
-
-`$studentId` is `public readonly` because the faculty office needs to
-read a student's ID from outside (`$record->studentId`) but the ID must
-never change once the record exists. `$scores` is `private` because
-scores must only be read or changed through the validated `addScore()`
-and `getScore()` methods — exposing the array directly would let
-outside code insert invalid scores or overwrite the whole array and
-bypass all the checks.
-
-## Q2 — In your README
-
-**Why SmartPhone can use `$this->name` but not `$this->sku`.**
-`$name` is declared `protected` in `Product`, so every subclass
-(including `SmartPhone`, through `ElectronicItem`) can access it
-directly. `$sku` is declared `private` in `Product`, so it is only
-visible inside `Product` itself — not in `FoodItem`, `ElectronicItem`,
-`SmartPhone`, or anywhere else. Subclasses must go through the
-`final public function getSku()` accessor instead.
-
-**Trying to override `getSku()` in `FoodItem`:**
-
-I added this to `FoodItem`:
+Trying to override `getSku()` in `FoodItem`:
 
 ```php
-public function getSku(): string { return 'X'; }
+public function getSku(): string { return "x"; }
 ```
 
-and PHP reported:
+PHP error:
 
+```text
+PHP Fatal error:  Cannot override final method Product::getSku()
 ```
-Fatal error: Cannot override final method Product::getSku()
+
+Explanation: `getSku()` is declared `final` in `Product`, and `final` methods cannot be overridden by subclasses.
+
+---
+
+## Question 3: Polymorphism (Checkout Payment Methods)
+
+### Output
+```text
+=== Checkout for GHS 200 ===
+Amount: GHS 200.00 | Method: MTN Mobile Money | Fee: GHS 2.00 | Total: GHS 202.00
+Amount: GHS 200.00 | Method: Card ending 1234 | Fee: GHS 5.00 | Total: GHS 205.00
+Amount: GHS 200.00 | Method: Cash | Fee: GHS 0.00 | Total: GHS 200.00
+Amount: GHS 200.00 | Method: Bank Transfer (GCB Bank) | Fee: GHS 3.50 | Total: GHS 203.50
+
+Total of all fees: GHS 10.50
+
+=== Invalid phone number ===
+Caught: Phone number must be 10 digits starting with 0
 ```
 
-**Explanation.** `getSku()` is marked `final` in `Product`, which means
-no subclass is allowed to redefine it. PHP stops at compile time with a
-fatal error. This guarantees that every product — food, electronic or
-smartphone — reports its SKU the same way, and that subclasses cannot
-weaken or bypass the encapsulation of the private `$sku`.
+### Explanation
+`checkout()` gives a different result for each object because it calls `$method->getName()` and `$method->getFee($amount)` on the `PaymentMethod` interface. At runtime, PHP dispatches those calls to the actual class (`MobileMoney`, `CardPayment`, etc.). To support a new payment type such as a gift voucher, you would add a new `GiftVoucher` class implementing `PaymentMethod` — you would **not** need to change `checkout()` or any other existing class.
 
-## Q3 — In your README
+---
 
-**How `checkout()` gives a different result for each object without
-changing its code.**
-`checkout()` is typed against the `PaymentMethod` interface, not against
-any concrete class. When it calls `$method->getName()` and
-`$method->getFee($amount)`, PHP looks up the actual object's class at
-runtime and runs that class's implementation. This is dynamic dispatch
-(polymorphism): the same line of code produces a 1% fee for
-`MobileMoney`, a 2.5% fee for `CardPayment`, 0 for `CashPayment` and a
-flat GHS 3.50 for `BankTransfer`. `checkout()` never needs to know which
-class it received.
+## Question 4: Abstraction (Report Exporters)
 
-**Adding a new payment type, e.g. `GiftVoucher`:**
-- **Would need to add:** a new `GiftVoucher implements PaymentMethod`
-  class with its own `getName()` and `getFee()`, plus a line in the
-  test array to exercise it.
-- **Would NOT need to change:** `checkout()`, the `PaymentMethod`
-  interface, or any of the existing payment classes. That is the open/
-  closed principle — open for extension, closed for modification.
+### Output
+```text
+=== CSV Export ===
+student_id,name,score
+22483309,Ernestina Opoku,85
+22483310,Kofi Boateng,72
+22483311,Ama Mensah,58
+Total records: 3 | Generated on 2026-12-26
 
-## Q4 — In your README
+=== Markdown Export ===
+## DCIT 201 Lab Scores
 
-**Why `export()` is final while `formatHeader()` and `formatRow()` are
-abstract.**
-`export()` is the template method: it defines the fixed algorithm
-(header → rows → footer, derive columns from the first row, count rows).
-If subclasses could override it they could break that algorithm or skip
-the footer, so it is `final`. `formatHeader()` and `formatRow()` are the
-varying steps — CSV and Markdown need different formatting — so they
-are declared `abstract` and each concrete exporter must supply them. The
-base class fixes the skeleton and lets subclasses fill in only the parts
-that genuinely differ.
+| student_id | name | score |
+| --- | --- | --- |
+| 22483309 | Ernestina Opoku | 85 |
+| 22483310 | Kofi Boateng | 72 |
+| 22483311 | Ama Mensah | 58 |
+Total records: 3 | Generated on 2026-12-26
 
-**Roles of interface, abstract class and trait.**
-- **Interface (`Exportable`)** — the contract. `saveReport()` only
-  depends on `Exportable`, so it can accept any exporter without knowing
-  its class. It guarantees `export()` and `getFileExtension()` exist.
-- **Abstract class (`ReportExporter`)** — the shared skeleton. It
-  implements `Exportable`, holds the common `title`/`date` state, the
-  `final export()` algorithm and the shared `formatFooter()`, while
-  leaving the formatting steps abstract. It provides code reuse and
-  enforces a structure.
-- **Trait (`Timestampable`)** — a reusable behaviour (`stamp()`). It
-  is not a type and carries no contract; it is simply a method that can
-  be mixed into any class that needs a timestamp, avoiding inheritance
-  for a small cross-cutting concern.
+=== Save files ===
+Saved: output/lab_scores.csv
+Saved: output/lab_scores.md
 
-## AI tool statement
-I used an AI assistant to help me understand PHP readonly properties, match expressions, interfaces and error handling, and to review my code. All code was written, tested, and is understood by me, and I can explain every line.
+=== Cannot instantiate abstract class ===
+Caught: Cannot instantiate abstract class ReportExporter
+```
+
+### Explanation
+`export()` is `final` because the overall algorithm (header → rows → footer) is the same for every exporter and must not be changed by subclasses. `formatHeader()` and `formatRow()` are `abstract` because each format (CSV, Markdown) must provide its own formatting. The interface `Exportable` defines what any exporter must be able to do; the abstract class `ReportExporter` provides the shared algorithm and state; the trait `Timestampable` provides a reusable `stamp()` helper without forcing an inheritance relationship.
+
+---
+
+## AI Tools
+
+I used ChatGPT to explain PHP concepts, understand error messages, and to guide me through setting up PHP. I wrote and tested all code myself and can explain every line.
