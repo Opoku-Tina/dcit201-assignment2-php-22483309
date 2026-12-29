@@ -1,0 +1,17 @@
+=== Product Summaries ===
+Milk 1L (FD-001) - GHS 15.00 | Expires: 2026-12-20
+Jasmine Rice 5kg (FD-002) - GHS 120.00 | Expires: 2027-06-30
+Blender (EL-001) - GHS 450.00 | Warranty: 12 months
+Tecno Camon 20 (EL-002) - GHS 2500.00 | Warranty: 24 months | Storage: 256 GB
+
+=== Expiry Check (today = 2026-12-26) ===
+bool(true)
+bool(false)
+
+=== Apply 10% Discount to Phone ===
+Tecno Camon 20 (EL-002) - GHS 2250.00 | Warranty: 24 months | Storage: 256 GB
+
+=== instanceof and get_parent_class ===
+bool(true)
+ElectronicItem
+Product

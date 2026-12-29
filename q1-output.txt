@@ -23,6 +23,11 @@ DCIT 299: N/A
 Caught: Name cannot be empty
 
 === Private scores cannot be accessed ===
+Not accessible: value is array (
+  'DCIT 201' => 85.0,
+  'DCIT 203' => 72.0,
+  'DCIT 205' => 58.0,
+)
 
 === Readonly studentId cannot be changed ===
 Caught: Cannot modify readonly property StudentRecord::$studentId

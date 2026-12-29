@@ -1,7 +1,23 @@
+=== CSV Export ===
+student_id,name,score
+22483309,Ernestina Opoku,85
+22483310,Kofi Boateng,72
+22483311,Ama Mensah,58
+Total records: 3 | Generated on 2026-12-26
 
-Warning: require_once(MarkdownExporter.php): Failed to open stream: No such file or directory in C:\Users\hp\dcit201-assignment2-php-22483309\q4-abstraction\index.php on line 12
+=== Markdown Export ===
+## DCIT 201 Lab Scores
 
-Fatal error: Uncaught Error: Failed opening required 'MarkdownExporter.php' (include_path='.;C:\php\pear') in C:\Users\hp\dcit201-assignment2-php-22483309\q4-abstraction\index.php:12
-Stack trace:
-#0 {main}
-  thrown in C:\Users\hp\dcit201-assignment2-php-22483309\q4-abstraction\index.php on line 12
+| student_id | name | score |
+| --- | --- | --- |
+| 22483309 | Ernestina Opoku | 85 |
+| 22483310 | Kofi Boateng | 72 |
+| 22483311 | Ama Mensah | 58 |
+Total records: 3 | Generated on 2026-12-26
+
+=== Save files ===
+Saved: output/lab_scores.csv
+Saved: output/lab_scores.md
+
+=== Cannot instantiate abstract class ===
+Caught: Cannot instantiate abstract class ReportExporter
